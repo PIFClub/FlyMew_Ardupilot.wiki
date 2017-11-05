@@ -97,10 +97,77 @@ sudo pip install future
 
 * Clone project Ardupilot về máy.
 
-git clone https://github.com/PIFClub/FlyMew_Ardupilot.git
+`git clone https://github.com/PIFClub/FlyMew_Ardupilot.git`
 
 * Đi vào thư mục
 
 `cd ardupilot/Tools/Linux_HAL_Essentials/pru/rangefinderpru`
 
 * Chạy lệnh sudo make install để cài firmware rangefinder.
+## **4. Hướng dẫn complie software Ardupilot trên máy host Linux.**
+* Clone project ardupilot và complie làm theo từng dòng lệnh.
+
+`sudo apt-get install git`
+
+`git clone https://github.com/PIFClub/FlyMew_Ardupilot.git`
+
+`cd ardupilot`
+
+`sudo ./Tools/scripts/install-prereqs-ubuntu.sh`
+
+`./waf configure --board=bbbmini`
+
+`./waf`
+
+* Sau khi build hoàn tất tiến hành copy vào BBG bằng lệnh sau:
+
+`scp build/bbbmini/bin/* debian@beaglebone:/home/debian/`
+
+## **5. Cách vận hành software ArduPilot.**
+* Sử dụng lệnh sau để chạy software
+
+`sudo /home/debian/arducopter -C udp:192.168.6.1:14550`
+
+* Với –C : sau đó là cú pháp để kết nối MavLink groundstation với phần mềm Mission Planner có thể là tên cổng serial hoặc một kết nối mạng. Ở đây máy host có IP 192.168.6.1.
+* Sau khi vận hành software hoàn tất tiến hành vào máy host chỉnh static IP lại giống với IP phía trên, tiến hành chạy Mission Planner và connect vào UDP để kiểm tra quá trình đã hoàn tất hay chưa.
+
+## **6. Tự động chạy software ardupilot sau khi reboot:**
+* Login SSH vào BBG.
+* Sử file /etc/rc.local bằng lệnh
+
+`sudo nano /etc/rc.local`
+
+* Thêm vào như sau:
+
+`#!/bin/sh -e`
+
+`#`
+
+`# rc.local`
+
+`#`
+
+`# This script is executed at the end of each multiuser runlevel.`
+
+`# Make sure that the script will "exit 0" on success or any other`
+
+`# value on error.`
+
+`#`
+
+`# In order to enable or disable this script just change the execution`
+
+`# bits.`
+
+`#`
+
+`# By default this script does nothing.`
+ 
+`/bin/sleep 10`
+
+`/home/debian/arducopter -C udp:192.168.6.1:14550 > /home/debian/arducopter.log &`
+
+`exit 0`
+
+* Sau khi hoàn tất dùng tổ hợp phím Crtl+X  say đó gõ Y và Enter để save lại.n tKhởi động lại và thử nghiệm sudo reboot và Enter để save lại.
+* Khởi động lại và thử nghiệm sudo reboot
