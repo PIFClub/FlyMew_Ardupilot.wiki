@@ -29,9 +29,7 @@
 
 ## **3. Cài đặt Debian 9.1 và cấu hình Realtime Kernel:**
 * Kết nối microSD ở bước trên vào khe thẻ nhớ của kit BBG.
-* Kết hợp giữ phím USER đồng thời cấp nguồn cho BBG và tiếp tục giữ cho đến khi thấy 4 LED trên kit BBG bắt đầu nháy kiểu nối đuôi thì đang vào mode nạp eMMC.
-* Đợi khoảng 20p quá trình nạp eMMC dẽ hoàn tất và kit tự động tắt nguồn. Tiến hành tháo thẻ nhớ và cấp nguồn lại cho kit. Kết nối cổng Ethernet vào kit BBG.
-* Lưu ý nếu chạy trực tiếp từ thẻ nhớ thì bỏ qua bước trên, cắm thẻ nhớ vào khe micro SD, kết nối cáp Ethernet và nguồn.
+* Kết nối cáp Ethernet và nguồn.
 * Từ máy Linux host login vào bảng lệnh Terminal của BBG bằng lệnh pass: temppwd (Thay thế @beaglebone bằng IP của board ví dụ @192.168.6.2 sử dụng software IP Scan)
 
 `ssh debian@ 192.168.6.2`
