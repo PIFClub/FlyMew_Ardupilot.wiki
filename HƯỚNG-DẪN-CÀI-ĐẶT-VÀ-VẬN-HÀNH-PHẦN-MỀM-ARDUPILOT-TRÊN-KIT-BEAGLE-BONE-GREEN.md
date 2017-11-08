@@ -111,7 +111,11 @@ sudo pip install future
 
 `cd ardupilot`
 
+`chmod +x Tools/scripts/install-prereqs-ubuntu.sh`
+
 `sudo ./Tools/scripts/install-prereqs-ubuntu.sh`
+
+`chmod +x waf`
 
 `./waf configure --board=bbbmini`
 
